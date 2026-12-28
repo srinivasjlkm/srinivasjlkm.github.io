@@ -50,8 +50,8 @@
   }
   /* The object on its turntable, behind everything, blurred through whatever glass passes over it. */
   #turntable{
-    position:fixed;left:50%;top:34%;z-index:0;
-    margin:-150px 0 0 -150px;
+    position:fixed;left:50%;top:40%;z-index:0;
+    margin:-170px 0 0 -170px;
     pointer-events:none;will-change:transform;
   }
   /* The key light. On a touch screen it drifts on its own, since there is no pointer to follow. */
@@ -108,7 +108,7 @@
     .role{margin:9px auto 0;font-size:13.5px;font-weight:600;color:var(--ink-2);letter-spacing:.005em;max-width:24em;line-height:1.45}
     .where{margin:9px 0 0;font-size:13px;color:var(--ink-3);letter-spacing:.01em}
     /* room for the object to turn in, between the header and the tiles */
-    .gap{height:172px}
+    .gap{height:188px}
   </style>
 
   <header class="glass hero" id="hero">
@@ -256,7 +256,7 @@
   }
 
   var models = [room(), lathe(), prop()], mi = 0, fade = 1, hold = 0, a = 0, last = 0;
-  var SIZE = 300, DPR = Math.min(2, window.devicePixelRatio || 1);
+  var SIZE = 340, DPR = Math.min(2, window.devicePixelRatio || 1);
   cv.width = SIZE * DPR; cv.height = SIZE * DPR;
   cv.style.width = SIZE + "px"; cv.style.height = SIZE + "px";
   ctx.scale(DPR, DPR);
@@ -272,10 +272,10 @@
     ctx.lineWidth = 1.5;
     m.E.forEach(function (e) {
       var p = P[e[0]], q = P[e[1]], d = (p[2] + q[2]) / 2;
-      ctx.strokeStyle = "rgba(176,158,255," + (alpha * (0.15 + 0.28 * (1 - (d + 2) / 4))).toFixed(3) + ")";
+      ctx.strokeStyle = "rgba(176,158,255," + (alpha * (0.20 + 0.34 * (1 - (d + 2) / 4))).toFixed(3) + ")";
       ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
     });
-    ctx.fillStyle = "rgba(220,212,255," + (alpha * .56).toFixed(3) + ")";
+    ctx.fillStyle = "rgba(220,212,255," + (alpha * .66).toFixed(3) + ")";
     P.forEach(function (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 2.1, 0, 6.3); ctx.fill(); });
   }
 
