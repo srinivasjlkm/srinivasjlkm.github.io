@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Srinivas Jalakam</title>
 <meta name="description" content="Srinivas Jalakam - 3D environment artist, 3D supervisor, team lead, freelancer. Portfolios, profiles and contact in one place.">
-<meta name="theme-color" content="#1B1540">
+<meta name="theme-color" content="#15121F">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -21,16 +21,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-  /* Frosted glass over a soft colour field, the way an iOS sheet sits over a wallpaper.
+  /* A wireframe turning behind frosted glass, lit by one warm key light that follows the pointer.
      One look for everyone: a card a stranger opens should not change with their system theme. */
   :root{
     color-scheme: dark;
     --ink:#ffffff;
     --ink-2:rgba(255,255,255,.74);
     --ink-3:rgba(255,255,255,.52);
-    --glass:rgba(255,255,255,.10);
-    --glass-hi:rgba(255,255,255,.16);
-    --edge:rgba(255,255,255,.18);
+    --glass:rgba(255,255,255,.075);
+    --glass-hi:rgba(255,255,255,.135);
+    --edge:rgba(255,255,255,.145);
     --radius:22px;
     --font:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   }
@@ -38,28 +38,38 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;min-height:100%}
   body{
-    background:#0B1020;
+    background:#0A0910;
+    background-image:radial-gradient(135% 95% at 50% 2%,#272250 0%,#15121F 54%,#0A0910 100%);
+    background-attachment:fixed;
     color:var(--ink);
     font-family:var(--font);
     font-size:16px;
     line-height:1.5;
     -webkit-font-smoothing:antialiased;
-    position:relative;
     overflow-x:hidden;
   }
-  /* The wallpaper: four soft colour blobs, blurred into a gradient field. */
-  .field{position:fixed;inset:-20vh -20vw;z-index:0;filter:blur(90px);opacity:.95;pointer-events:none}
-  .field span{position:absolute;display:block;border-radius:50%}
-  .b1{width:70vw;height:70vw;max-width:620px;max-height:620px;top:-6%;left:-14%;background:#6D5DF6}
-  .b2{width:62vw;height:62vw;max-width:560px;max-height:560px;top:6%;right:-18%;background:#FF5F8F}
-  .b3{width:66vw;height:66vw;max-width:580px;max-height:580px;bottom:-8%;left:-10%;background:#17B6C9}
-  .b4{width:48vw;height:48vw;max-width:420px;max-height:420px;bottom:2%;right:-8%;background:#FFA552;opacity:.85}
+  /* The object on its turntable, behind everything, blurred through whatever glass passes over it. */
+  #turntable{
+    position:fixed;left:50%;top:34%;z-index:0;
+    margin:-150px 0 0 -150px;
+    pointer-events:none;will-change:transform;
+  }
+  /* The key light. On a touch screen it drifts on its own, since there is no pointer to follow. */
+  #key{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(280px 280px at var(--lx,50%) var(--ly,22%),rgba(255,234,190,.16),rgba(255,234,190,0) 70%);
+  }
+  @media (hover:none){
+    #key{animation:drift 19s ease-in-out infinite alternate}
+    @keyframes drift{0%{--lx:32%;--ly:18%}50%{--lx:62%;--ly:38%}100%{--lx:44%;--ly:14%}}
+  }
   a{color:inherit;text-decoration:none}
   a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:18px}
 </style>
 </head>
 <body>
-<div class="field" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+<canvas id="turntable" aria-hidden="true"></canvas>
+<div id="key" aria-hidden="true"></div>
 
 <style>
   .wrap{
@@ -69,52 +79,55 @@
     padding-left:max(18px, env(safe-area-inset-left));
     padding-right:max(18px, env(safe-area-inset-right));
   }
-  /* Every bubble shares this: translucent fill, hairline edge, blur of whatever is behind it. */
   .glass{
     background:var(--glass);
     border:1px solid var(--edge);
     border-radius:var(--radius);
-    -webkit-backdrop-filter:blur(24px) saturate(180%);
-    backdrop-filter:blur(24px) saturate(180%);
-    box-shadow:0 10px 30px rgba(5,8,22,.28), inset 0 1px 0 rgba(255,255,255,.22);
+    -webkit-backdrop-filter:blur(16px) saturate(165%);
+    backdrop-filter:blur(16px) saturate(165%);
+    box-shadow:0 12px 32px rgba(5,4,14,.34), inset 0 1px 0 rgba(255,255,255,.2);
   }
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-    .glass{background:rgba(22,26,48,.72)}
+    .glass{background:rgba(24,21,40,.82)}
   }
 </style>
 
 <main class="wrap">
 
   <style>
-    .hero{padding:24px 22px 20px;margin-bottom:16px;text-align:center}
+    .hero{padding:24px 22px 20px;text-align:center;transition:transform .2s ease-out;will-change:transform}
     .mono{
       width:74px;height:74px;margin:0 auto 14px;border-radius:50%;
       display:grid;place-items:center;
-      background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.10));
-      border:1px solid rgba(255,255,255,.30);
-      font-size:26px;font-weight:600;letter-spacing:.01em;
-      text-shadow:0 1px 2px rgba(0,0,0,.18);
+      background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.09));
+      border:1px solid rgba(255,255,255,.28);
+      font-size:26px;font-weight:700;letter-spacing:.01em;
+      text-shadow:0 1px 2px rgba(0,0,0,.2);
     }
     .name{margin:0;font-size:29px;line-height:1.14;font-weight:800;letter-spacing:-.028em;text-wrap:balance}
     .role{margin:9px auto 0;font-size:13.5px;font-weight:600;color:var(--ink-2);letter-spacing:.005em;max-width:24em;line-height:1.45}
     .where{margin:9px 0 0;font-size:13px;color:var(--ink-3);letter-spacing:.01em}
+    /* room for the object to turn in, between the header and the tiles */
+    .gap{height:172px}
   </style>
 
-  <header class="glass hero">
+  <header class="glass hero" id="hero">
     <div class="mono" aria-hidden="true">SJ</div>
     <h1 class="name">Srinivas Jalakam</h1>
     <p class="role">3D Environment Artist&nbsp;/ 3D Supervisor&nbsp;/ Team Lead&nbsp;/ Freelancer</p>
     <p class="where">Philippines</p>
   </header>
 
+  <div class="gap" aria-hidden="true"></div>
+
   <style>
     .save{
       display:flex;align-items:center;justify-content:center;gap:9px;
-      width:100%;padding:16px 18px;margin-bottom:26px;
-      background:rgba(255,255,255,.94);color:#121528;
+      width:100%;padding:16px 18px;margin-bottom:24px;
+      background:rgba(255,255,255,.94);color:#141228;
       border:0;border-radius:18px;
       font-family:var(--font);font-size:16px;font-weight:600;letter-spacing:-.01em;
-      box-shadow:0 8px 24px rgba(5,8,22,.26);
+      box-shadow:0 8px 24px rgba(5,4,14,.3);
       transition:transform .14s ease, background .14s ease;
     }
     .save:active{transform:scale(.975);background:#fff}
@@ -127,8 +140,6 @@
   </a>
 
   <style>
-    /* Two columns of tiles. Contact first, work at the foot; the gap between the two
-       grids does the job the headings used to do. */
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
     .grid.last{margin-bottom:26px}
     .tile{
@@ -186,10 +197,117 @@
   </div>
 
   <style>
-    .foot{margin:0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.38)}
+    .foot{margin:0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.36)}
   </style>
   <p class="foot">Tap or scan to reach this page &mdash; no app needed.</p>
 
 </main>
+
+<script>
+(function () {
+  var cv = document.getElementById("turntable"), key = document.getElementById("key"), hero = document.getElementById("hero");
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d");
+  var calm = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  // Three wireframes, each standing in for a kind of work: a room volume, a turned product, a faceted prop.
+  function room() {
+    var p = [[-1.1,-1.1],[1.1,-1.1],[1.1,.1],[.1,.1],[.1,1.1],[-1.1,1.1]], h = .62, V = [], E = [];
+    p.forEach(function (q) { V.push([q[0], -h, q[1]]); });
+    p.forEach(function (q) { V.push([q[0], h, q[1]]); });
+    for (var i = 0; i < p.length; i++) {
+      var j = (i + 1) % p.length;
+      E.push([i, j], [i + p.length, j + p.length], [i, i + p.length]);
+    }
+    return { V: V, E: E, s: 74 };
+  }
+  function lathe() {
+    var prof = [[.30,-1.05],[.46,-.86],[.40,-.52],[.52,-.12],[.60,.36],[.44,.78],[.26,1.0],[.10,1.08]];
+    var seg = 10, V = [], E = [];
+    prof.forEach(function (pr) {
+      for (var i = 0; i < seg; i++) {
+        var a = (i / seg) * Math.PI * 2;
+        V.push([Math.cos(a) * pr[0], pr[1], Math.sin(a) * pr[0]]);
+      }
+    });
+    for (var r = 0; r < prof.length; r++) for (var i = 0; i < seg; i++) {
+      var a = r * seg + i;
+      E.push([a, r * seg + (i + 1) % seg]);
+      if (r < prof.length - 1) E.push([a, a + seg]);
+    }
+    return { V: V, E: E, s: 92 };
+  }
+  function prop() {
+    var t = 1.618, rnd = 7;
+    function n() { rnd = (rnd * 9301 + 49297) % 233280; return rnd / 233280; }
+    var base = [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+    var F = [[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
+             [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+    var V = base.map(function (v) { return v.map(function (c) { return c * (.78 + n() * .34); }); });
+    var seen = {}, E = [];
+    F.forEach(function (f) {
+      [[f[0],f[1]],[f[1],f[2]],[f[2],f[0]]].forEach(function (p) {
+        var k = Math.min(p[0],p[1]) + "-" + Math.max(p[0],p[1]);
+        if (!seen[k]) { seen[k] = 1; E.push([Math.min(p[0],p[1]), Math.max(p[0],p[1])]); }
+      });
+    });
+    return { V: V, E: E, s: 52 };
+  }
+
+  var models = [room(), lathe(), prop()], mi = 0, fade = 1, hold = 0, a = 0, last = 0;
+  var SIZE = 300, DPR = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = SIZE * DPR; cv.height = SIZE * DPR;
+  cv.style.width = SIZE + "px"; cv.style.height = SIZE + "px";
+  ctx.scale(DPR, DPR);
+
+  function drawModel(m, alpha) {
+    var c = SIZE / 2;
+    var P = m.V.map(function (v) {
+      var x = v[0] * Math.cos(a) - v[2] * Math.sin(a), z = v[0] * Math.sin(a) + v[2] * Math.cos(a);
+      var y = v[1] * Math.cos(.40) - z * Math.sin(.40); z = v[1] * Math.sin(.40) + z * Math.cos(.40);
+      var k = 3.6 / (3.6 + z / 2.2);
+      return [c + x * m.s * k, c + y * m.s * k, z];
+    });
+    ctx.lineWidth = 1.5;
+    m.E.forEach(function (e) {
+      var p = P[e[0]], q = P[e[1]], d = (p[2] + q[2]) / 2;
+      ctx.strokeStyle = "rgba(176,158,255," + (alpha * (0.15 + 0.28 * (1 - (d + 2) / 4))).toFixed(3) + ")";
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+    });
+    ctx.fillStyle = "rgba(220,212,255," + (alpha * .56).toFixed(3) + ")";
+    P.forEach(function (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 2.1, 0, 6.3); ctx.fill(); });
+  }
+
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (document.hidden) { last = 0; return; }
+    var dt = last ? Math.min(60, ts - last) : 16; last = ts;
+    if (!calm) { a += dt * 0.00030; hold += dt; }
+    ctx.clearRect(0, 0, SIZE, SIZE);
+    if (hold > 7000 && fade === 1) fade = 0.999;
+    if (fade < 1) {
+      fade -= dt / 950;
+      var nx = (mi + 1) % models.length;
+      drawModel(models[mi], Math.max(0, fade));
+      drawModel(models[nx], Math.min(1, 1 - fade));
+      if (fade <= 0) { mi = nx; fade = 1; hold = 0; }
+    } else { drawModel(models[mi], 1); }
+  }
+  requestAnimationFrame(frame);
+
+  // The pointer moves the light, nudges the object, and tilts the header a little.
+  if (fine) {
+    window.addEventListener("pointermove", function (e) {
+      var dx = e.clientX / window.innerWidth - .5, dy = e.clientY / window.innerHeight - .5;
+      key.style.setProperty("--lx", (e.clientX / window.innerWidth * 100).toFixed(1) + "%");
+      key.style.setProperty("--ly", (e.clientY / window.innerHeight * 100).toFixed(1) + "%");
+      if (calm) return;
+      cv.style.transform = "translate(" + (-dx * 22).toFixed(1) + "px," + (-dy * 16).toFixed(1) + "px)";
+      hero.style.transform = "perspective(900px) rotateY(" + (dx * 5).toFixed(2) + "deg) rotateX(" + (-dy * 4).toFixed(2) + "deg)";
+    }, { passive: true });
+  }
+})();
+</script>
 </body>
 </html>
