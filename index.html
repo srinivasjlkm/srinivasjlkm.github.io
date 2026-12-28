@@ -4,93 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Srinivas Jalakam</title>
-<meta name="claude:search" content="A digital business card page for Srinivas Jalakam, a 3D artist and production supervisor based in Manila. It lists his portfolios and social profiles as tap-through rows and offers a contact file to save him to a phonebook. Dark graphite layout with a warm clay accent and a monogram tile. Also known as a link hub, link-in-bio page, or NFC landing page.">
-<meta name="description" content="Srinivas Jalakam - 3D artist and production supervisor. Portfolios, profiles and contact details in one place.">
+<meta name="description" content="Srinivas Jalakam - 3D artist, production manager and team lead. Portfolios, profiles and contact in one place.">
+<meta name="theme-color" content="#0B1020">
 <meta property="og:title" content="Srinivas Jalakam">
-<meta property="og:description" content="3D artist and production supervisor. Portfolios, profiles and contact in one place.">
+<meta property="og:description" content="3D Artist / Production Manager / 3D Team Lead. Portfolios, profiles and contact in one place.">
 <meta property="og:type" content="profile">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Single dark theme by choice: a card must look identical to every stranger who opens it.
-     Layout: one centred column, max 460px, monogram + identity block, then tappable rows. */
+  /* Frosted glass over a soft colour field, the way an iOS sheet sits over a wallpaper.
+     One look for everyone: a card a stranger opens should not change with their system theme. */
   :root{
     color-scheme: dark;
-    --bg:#15181c;
-    --surface:#1d2127;
-    --surface-lift:#242931;
-    --line:#2e343d;
-    --ink:#f1ede6;
-    --ink-dim:#969ca6;
-    --accent:#d98a4a;
-    --font-display:'Archivo','Helvetica Neue',Arial,sans-serif;
-    --font-body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+    --ink:#ffffff;
+    --ink-2:rgba(255,255,255,.74);
+    --ink-3:rgba(255,255,255,.52);
+    --glass:rgba(255,255,255,.10);
+    --glass-hi:rgba(255,255,255,.16);
+    --edge:rgba(255,255,255,.18);
+    --radius:22px;
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;min-height:100%}
   body{
-    background:var(--bg);
-    background-image:radial-gradient(130% 70% at 12% -5%, #272d36 0%, rgba(39,45,54,0) 58%);
-    background-repeat:no-repeat;
+    background:#0B1020;
     color:var(--ink);
-    font-family:var(--font-body);
+    font-family:var(--font);
     font-size:16px;
-    line-height:1.55;
+    line-height:1.5;
     -webkit-font-smoothing:antialiased;
-    min-height:100%;
+    position:relative;
+    overflow-x:hidden;
   }
-  .wrap{
-    width:100%;max-width:460px;margin:0 auto;
-    padding:40px 20px calc(44px + env(safe-area-inset-bottom));
-    padding-left:max(20px, env(safe-area-inset-left));
-    padding-right:max(20px, env(safe-area-inset-right));
-  }
+  /* The wallpaper: four soft colour blobs, blurred into a gradient field. */
+  .field{position:fixed;inset:-20vh -20vw;z-index:0;filter:blur(90px);opacity:.95;pointer-events:none}
+  .field span{position:absolute;display:block;border-radius:50%}
+  .b1{width:70vw;height:70vw;max-width:620px;max-height:620px;top:-6%;left:-14%;background:#6D5DF6}
+  .b2{width:62vw;height:62vw;max-width:560px;max-height:560px;top:6%;right:-18%;background:#FF5F8F}
+  .b3{width:66vw;height:66vw;max-width:580px;max-height:580px;bottom:-8%;left:-10%;background:#17B6C9}
+  .b4{width:48vw;height:48vw;max-width:420px;max-height:420px;bottom:2%;right:-8%;background:#FFA552;opacity:.85}
   a{color:inherit;text-decoration:none}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+  a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:18px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="field" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+
+<style>
+  .wrap{
+    position:relative;z-index:1;
+    width:100%;max-width:440px;margin:0 auto;
+    padding:44px 18px calc(48px + env(safe-area-inset-bottom));
+    padding-left:max(18px, env(safe-area-inset-left));
+    padding-right:max(18px, env(safe-area-inset-right));
+  }
+  /* Every bubble shares this: translucent fill, hairline edge, blur of whatever is behind it. */
+  .glass{
+    background:var(--glass);
+    border:1px solid var(--edge);
+    border-radius:var(--radius);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);
+    backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:0 10px 30px rgba(5,8,22,.28), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .glass{background:rgba(22,26,48,.72)}
+  }
+</style>
+
+<main class="wrap">
 
   <style>
-    .head{display:flex;flex-direction:column;gap:18px;margin-bottom:28px}
+    .hero{padding:24px 22px 22px;margin-bottom:16px;text-align:center}
     .mono{
-      width:66px;height:66px;flex:none;border-radius:18px;
+      width:74px;height:74px;margin:0 auto 14px;border-radius:50%;
       display:grid;place-items:center;
-      background:linear-gradient(150deg,#333a44 0%,#262b33 100%);
-      border:1px solid var(--line);
-      font-family:var(--font-display);font-weight:700;font-size:25px;
-      letter-spacing:.02em;color:var(--accent);
+      background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.10));
+      border:1px solid rgba(255,255,255,.30);
+      font-size:26px;font-weight:600;letter-spacing:.01em;
+      text-shadow:0 1px 2px rgba(0,0,0,.18);
     }
-    .name{
-      font-family:var(--font-display);font-weight:700;
-      font-size:33px;line-height:1.08;letter-spacing:-.018em;
-      margin:0;text-wrap:balance;
-    }
-    .role{margin:7px 0 0;font-size:15px;color:var(--ink-dim)}
-    .role b{color:var(--ink);font-weight:500}
-    .blurb{margin:14px 0 0;font-size:15px;color:var(--ink-dim);max-width:34em}
+    .name{margin:0;font-size:29px;line-height:1.14;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+    .role{margin:8px 0 0;font-size:14px;font-weight:500;color:var(--ink-2);letter-spacing:.01em}
+    .blurb{margin:12px auto 0;font-size:14.5px;color:var(--ink-3);max-width:30em}
   </style>
 
-  <header class="head">
+  <header class="glass hero">
     <div class="mono" aria-hidden="true">SJ</div>
-    <div>
-      <h1 class="name">Srinivas Jalakam</h1>
-      <p class="role"><b>3D Artist &amp; Production Supervisor</b><br>Manila, Philippines</p>
-      <p class="blurb">Thirteen years building 3D assets &mdash; modelling, texturing and environments &mdash; five of them leading teams.</p>
-    </div>
+    <h1 class="name">Srinivas Jalakam</h1>
+    <p class="role">3D Artist&nbsp;/ Production Manager&nbsp;/ 3D Team Lead</p>
+    <p class="blurb">Modelling, texturing and environment art &mdash; and the teams that ship it. Manila, Philippines.</p>
   </header>
 
   <style>
     .save{
       display:flex;align-items:center;justify-content:center;gap:9px;
-      width:100%;padding:15px 18px;margin-bottom:30px;
-      background:var(--accent);color:#1a1207;
-      font-family:var(--font-display);font-weight:600;font-size:15.5px;
-      letter-spacing:.005em;border-radius:14px;border:0;
+      width:100%;padding:16px 18px;margin-bottom:26px;
+      background:rgba(255,255,255,.94);color:#121528;
+      border:0;border-radius:18px;
+      font-family:var(--font);font-size:16px;font-weight:600;letter-spacing:-.01em;
+      box-shadow:0 8px 24px rgba(5,8,22,.26);
+      transition:transform .14s ease, background .14s ease;
     }
+    .save:active{transform:scale(.975);background:#fff}
     .save svg{width:17px;height:17px;flex:none}
   </style>
 
@@ -100,79 +116,58 @@
   </a>
 
   <style>
-    .sect{font-family:var(--font-display);font-weight:600;font-size:11.5px;
-      letter-spacing:.13em;text-transform:uppercase;color:var(--ink-dim);
-      margin:0 0 11px 2px}
-    .rows{display:flex;flex-direction:column;gap:9px;margin:0 0 30px}
+    .sect{margin:0 0 10px 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+    .rows{display:flex;flex-direction:column;gap:10px;margin:0 0 26px}
     .row{
       display:flex;align-items:center;gap:14px;
-      padding:14px 16px;background:var(--surface);
-      border:1px solid var(--line);border-radius:14px;
-      transition:background .15s ease,border-color .15s ease;
+      padding:15px 17px;
+      transition:background .14s ease, transform .14s ease;
     }
-    .row:hover{background:var(--surface-lift);border-color:#3a414b}
+    .row:hover{background:var(--glass-hi)}
+    .row:active{transform:scale(.985)}
     .row-txt{min-width:0;flex:1}
-    .row-name{font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:-.005em}
-    .row-sub{font-size:13px;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .arrow{width:16px;height:16px;flex:none;color:var(--ink-dim)}
+    .row-name{font-size:16px;font-weight:600;letter-spacing:-.01em}
+    .row-sub{font-size:13.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chev{width:15px;height:15px;flex:none;color:rgba(255,255,255,.42)}
   </style>
 
   <h2 class="sect">Portfolio</h2>
   <div class="rows">
-    <a class="row" href="https://srinivasjlkm.artstation.com" target="_blank" rel="noopener">
-      <div class="row-txt">
-        <div class="row-name">ArtStation</div>
-        <div class="row-sub">Environments and 3D art</div>
-      </div>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    <a class="glass row" href="https://srinivasjlkm.artstation.com" target="_blank" rel="noopener">
+      <span class="row-txt"><span class="row-name">ArtStation</span><br><span class="row-sub">Environments and 3D art</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
-    <a class="row" href="https://www.behance.net/gallery/252682561/Product-Renders" target="_blank" rel="noopener">
-      <div class="row-txt">
-        <div class="row-name">Behance</div>
-        <div class="row-sub">Product and packaging renders</div>
-      </div>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    <a class="glass row" href="https://www.behance.net/gallery/252682561/Product-Renders" target="_blank" rel="noopener">
+      <span class="row-txt"><span class="row-name">Behance</span><br><span class="row-sub">Product and packaging renders</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
   </div>
 
   <h2 class="sect">Connect</h2>
   <div class="rows">
-    <a class="row" href="https://www.linkedin.com/in/srinivas-jalakam-2143a860/" target="_blank" rel="noopener">
-      <div class="row-txt">
-        <div class="row-name">LinkedIn</div>
-        <div class="row-sub">Work history and experience</div>
-      </div>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    <a class="glass row" href="https://www.linkedin.com/in/srinivas-jalakam-2143a860/" target="_blank" rel="noopener">
+      <span class="row-txt"><span class="row-name">LinkedIn</span><br><span class="row-sub">Work history and experience</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
-    <a class="row" href="https://www.instagram.com/srinivasjlkm/" target="_blank" rel="noopener">
-      <div class="row-txt">
-        <div class="row-name">Instagram</div>
-        <div class="row-sub">@srinivasjlkm</div>
-      </div>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    <a class="glass row" href="https://www.instagram.com/srinivasjlkm/" target="_blank" rel="noopener">
+      <span class="row-txt"><span class="row-name">Instagram</span><br><span class="row-sub">@srinivasjlkm</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
-    <a class="row" href="https://wa.me/639666133808" target="_blank" rel="noopener">
-      <div class="row-txt">
-        <div class="row-name">WhatsApp</div>
-        <div class="row-sub">+63 966 613 3808 &middot; also on Viber</div>
-      </div>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    <a class="glass row" href="https://wa.me/639666133808" target="_blank" rel="noopener">
+      <span class="row-txt"><span class="row-name">WhatsApp</span><br><span class="row-sub">+63 966 613 3808 &middot; also on Viber</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
-    <a class="row" href="mailto:srinivasjlkm@gmail.com">
-      <div class="row-txt">
-        <div class="row-name">Email</div>
-        <div class="row-sub">srinivasjlkm@gmail.com</div>
-      </div>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    <a class="glass row" href="mailto:srinivasjlkm@gmail.com">
+      <span class="row-txt"><span class="row-name">Email</span><br><span class="row-sub">srinivasjlkm@gmail.com</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
   </div>
 
   <style>
-    .foot{border-top:1px solid var(--line);padding-top:18px;margin-top:4px;
-      font-size:12.5px;color:var(--ink-dim)}
+    .foot{margin:0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.38)}
   </style>
   <p class="foot">Tap or scan to reach this page &mdash; no app needed.</p>
 
-</div>
+</main>
 </body>
 </html>
