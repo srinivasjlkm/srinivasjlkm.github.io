@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
   /* Frosted glass over a soft colour field, the way an iOS sheet sits over a wallpaper.
      One look for everyone: a card a stranger opens should not change with their system theme. */
@@ -128,6 +129,13 @@
     }
     .row:hover{background:var(--glass-hi)}
     .row:active{transform:scale(.985)}
+    .ic{
+      width:38px;height:38px;flex:none;border-radius:11px;
+      display:grid;place-items:center;font-size:17px;
+      background:var(--tint);color:var(--bc);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+    }
     .row-txt{min-width:0;flex:1}
     .row-name{font-size:16px;font-weight:600;letter-spacing:-.01em}
     .row-sub{font-size:13.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -137,10 +145,12 @@
   <h2 class="sect">Portfolio</h2>
   <div class="rows">
     <a class="glass row" href="https://srinivasjlkm.artstation.com" target="_blank" rel="noopener">
+      <span class="ic" style="--bc:#2FBBF5;--tint:rgba(19,175,240,.22)" aria-hidden="true"><i class="fa-brands fa-artstation"></i></span>
       <span class="row-txt"><span class="row-name">ArtStation</span><br><span class="row-sub">Environments and 3D art</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
     <a class="glass row" href="https://www.behance.net/gallery/252682561/Product-Renders" target="_blank" rel="noopener">
+      <span class="ic" style="--bc:#6E9BFF;--tint:rgba(23,105,255,.24)" aria-hidden="true"><i class="fa-brands fa-behance"></i></span>
       <span class="row-txt"><span class="row-name">Behance</span><br><span class="row-sub">Product and packaging renders</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
@@ -149,18 +159,27 @@
   <h2 class="sect">Connect</h2>
   <div class="rows">
     <a class="glass row" href="https://www.linkedin.com/in/srinivas-jalakam-2143a860/" target="_blank" rel="noopener">
+      <span class="ic" style="--bc:#56ABEC;--tint:rgba(10,102,194,.26)" aria-hidden="true"><i class="fa-brands fa-linkedin-in"></i></span>
       <span class="row-txt"><span class="row-name">LinkedIn</span><br><span class="row-sub">Work history and experience</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
     <a class="glass row" href="https://www.instagram.com/srinivasjlkm/" target="_blank" rel="noopener">
+      <span class="ic" style="--bc:#F5607C;--tint:rgba(228,64,95,.22)" aria-hidden="true"><i class="fa-brands fa-instagram"></i></span>
       <span class="row-txt"><span class="row-name">Instagram</span><br><span class="row-sub">@srinivasjlkm</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
     <a class="glass row" href="https://wa.me/639666133808" target="_blank" rel="noopener">
-      <span class="row-txt"><span class="row-name">WhatsApp</span><br><span class="row-sub">+63 966 613 3808 &middot; also on Viber</span></span>
+      <span class="ic" style="--bc:#3BE07B;--tint:rgba(37,211,102,.20)" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
+      <span class="row-txt"><span class="row-name">WhatsApp</span><br><span class="row-sub">+63 966 613 3808</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+    <a class="glass row" href="viber://chat?number=%2B639666133808">
+      <span class="ic" style="--bc:#AFA2FF;--tint:rgba(115,96,242,.26)" aria-hidden="true"><i class="fa-brands fa-viber"></i></span>
+      <span class="row-txt"><span class="row-name">Viber</span><br><span class="row-sub">+63 966 613 3808</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
     <a class="glass row" href="mailto:srinivasjlkm@gmail.com">
+      <span class="ic" style="--bc:#E6E9F2;--tint:rgba(255,255,255,.14)" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
       <span class="row-txt"><span class="row-name">Email</span><br><span class="row-sub">srinivasjlkm@gmail.com</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </a>
